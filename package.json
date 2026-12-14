@@ -1,0 +1,19 @@
+{
+  "name": "@farryq/nginxguard",
+  "version": "0.1.0",
+  "description": "Zero-dependency local Nginx config (nginx.conf) security & misconfiguration static auditor — catches alias traversal, autoindex, server_tokens, SSRF proxy_pass & missing security headers in CI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": { "type": "git", "url": "git+https://github.com/farryq/nginxguard.git" },
+  "homepage": "https://github.com/farryq/nginxguard#readme",
+  "bugs": { "url": "https://github.com/farryq/nginxguard/issues" },
+  "keywords": ["nginx", "security", "devops", "devsecops", "sarif", "linter", "cli"],
+  "bin": { "nginxguard": "dist/cli.js" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.0.0" },
+  "scripts": { "build": "tsup", "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "devDependencies": { "@types/node": "^22.10.2", "tsup": "^8.3.5", "typescript": "^5.7.2", "vitest": "^3.0.4" }
+}
