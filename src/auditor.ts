@@ -41,7 +41,13 @@ export function lintNginxConfig(content: string, fileLabel = "nginx.conf"): Find
     if (/\bssl_protocols\b[^;]*(?:SSLv2|SSLv3|TLSv1(?:\.0|\.1)?)\b(?!\.[23])/i.test(trimmed)) {
       findings.push({ file: fileLabel, line: lineNo, rule: "NGX006-WEAK-SSL-PROTOCOLS", severity: "high", message: "Deprecated SSL/TLS protocol enabled in ssl_protocols.", fix: "Set ssl_protocols TLSv1.2 TLSv1.3;." });
     }
-    if (/\bproxy_set_header\s+Host\s+\$http_host\s*;/i.test(trimmed) && !/server_name/i.test(content)) {
+        if (/\bclient_max_body_size\s+(?:0|[5-9]\d{2,}m|\d+g)\s*;/i.test(trimmed)) {
+      findings.push({ file: fileLabel, line: lineNo, rule: "NGX009-UNBOUNDED-BODY-SIZE", severity: "high", message: "Nginx client_max_body_size is unlimited (0) or dangerously huge.", fix: "Set a sane upload cap (e.g. client_max_body_size 10m;)." });
+    }
+    if (/\badd_header\s+X-Frame-Options\s+['"]?ALLOWALL['"]?/i.test(trimmed)) {
+      findings.push({ file: fileLabel, line: lineNo, rule: "NGX010-CLICKJACKING-ALLOWALL", severity: "medium", message: "X-Frame-Options ALLOWALL exposes the site to clickjacking.", fix: 'Use X-Frame-Options "DENY" or CSP frame-ancestors.' });
+    }
+if (/\bproxy_set_header\s+Host\s+\$http_host\s*;/i.test(trimmed) && !/server_name/i.test(content)) {
       findings.push({ file: fileLabel, line: lineNo, rule: "NGX007-HOST-HEADER-INJECTION", severity: "medium", message: "Forwarding raw $http_host without explicit server_name validation risks Host header injection.", fix: "Define explicit server_name directives and use $host." });
     }
   });
