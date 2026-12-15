@@ -1,6 +1,6 @@
 {
   "name": "@farryq/nginxguard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Zero-dependency local Nginx config (nginx.conf) security & misconfiguration static auditor — catches alias traversal, autoindex, server_tokens, SSRF proxy_pass & missing security headers in CI.",
   "type": "module",
   "license": "MIT",
